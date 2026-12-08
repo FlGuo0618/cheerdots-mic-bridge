@@ -1,0 +1,106 @@
+name: 🐞 缺陷报告 / Bug report
+description: 出现丢字、爆音、设备没恢复、连不上等情况
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先确认已读过 README 的「三种工况」与「谁先连上蓝牙，谁就赢」两节——
+        很多"收不到音"其实是官方 App 占着 BLE 连接。
+
+        ⚠️ **贴日志前请把鼠标 MAC 地址打码**（`D0:AA:22:...` → `XX:XX:XX:...`）。
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 现象
+      description: 具体发生了什么？出字不对、声音断续、还是没有声音？
+      placeholder: 长按鼠标录音键说话，微信输入法弹窗出现，但上屏只有第一个字……
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 尽量写成可重复的序列；偶发问题说明大概频率
+      placeholder: |
+        1. 关闭官方 Cheerdots.exe
+        2. run-gui.bat 启动，显示"鼠标连接 已连接"
+        3. 长按鼠标键 2 秒说一句话
+        4. 松开 → 只上屏 1 个字
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: expect
+    attributes:
+      label: 期望结果
+      placeholder: 整句话都应该上屏，且结束后默认录音设备是物理麦克风
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows 版本
+      placeholder: Windows 11 24H2 (26100.2314)
+    validations:
+      required: true
+
+  - type: input
+    id: mouse
+    attributes:
+      label: 鼠标型号与固件（如果知道）
+      placeholder: Cheerdots 2 (CHP04) / 固件不明
+    validations:
+      required: true
+
+  - type: dropdown
+    id: vendor
+    attributes:
+      label: 官方程序 Cheerdots.exe 当时的状态
+      options:
+        - 未安装 / 未运行
+        - 已安装但未运行
+        - 正在运行
+        - 不确定
+    validations:
+      required: true
+
+  - type: dropdown
+    id: cable
+    attributes:
+      label: VB-CABLE 状态
+      options:
+        - 已装，装完重启过
+        - 已装，没重启
+        - 未装 / 不确定
+    validations:
+      required: true
+
+  - type: input
+    id: ime
+    attributes:
+      label: 输入法（及是否需要改 toggle_chord）
+      placeholder: 微信输入法 4.x，用默认 ctrl+win+shift
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: 日志片段（已打码）
+      description: GUI 里点「查看日志」，或直接用 bridge.log 的最后 100 行。没有日志就写"无"
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其它线索
+      description: 是否 `--dump` 抓过包、是否有 CRC 失败、是否装了别的虚拟声卡等
+    validations:
+      required: false

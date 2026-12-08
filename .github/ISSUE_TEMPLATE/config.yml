@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📖 先读 README
+    url: https://github.com/FlGuo0618/cheerdots-mic-bridge#readme
+    about: 安装步骤、「三种工况」、配置项和已知限制都在这里，多数"没声音"问题看完就能自解。
+  - name: 🧾 参与贡献前
+    url: https://github.com/FlGuo0618/cheerdots-mic-bridge/blob/main/CONTRIBUTING.md
+    about: 提交前自查清单：config.json / 日志 / 驱动包都不能进提交。

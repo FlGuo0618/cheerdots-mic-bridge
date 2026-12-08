@@ -7,6 +7,12 @@
 ![python](https://img.shields.io/badge/python-3.10%2B-3776ab)
 ![license](https://img.shields.io/badge/license-MIT%20%2B%20LGPL%20component-green)
 
+<p align="center">
+  <img src="docs/preview-gui.png" width="486" alt="图形界面：鼠标连接、默认录音设备、官方程序占用情况一眼可见">
+</p>
+
+<p align="center"><sub>图形界面：鼠标连接状态 / 当前默认录音设备 / 官方程序是否在抢蓝牙，一眼可见</sub></p>
+
 ---
 
 ## 为什么要自己写
@@ -195,6 +201,7 @@ build.bat
 | `run.bat` / `run-gui.bat` | 源码运行入口 |
 | `build.bat` + `cheerdots-mic.spec` | 打包成单文件 exe |
 | `install_vbcable.bat` | 安装虚拟声卡 |
+| `docs/preview-gui.png` | README 用的界面截图 |
 
 ## 已知限制
 
@@ -221,6 +228,15 @@ If the vendor app is running it yields the BLE link and stays out of the way.
 Requirements: Windows 10/11, Python 3.10+, VB-CABLE (not redistributed here), a paired
 Cheerdots 2. Build: `pip install -r requirements-build.txt && build.bat`.
 Set the mouse BLE address in `config.json` (`python tools\diag_winrt.py` prints it).
+
+## 参与贡献
+
+欢迎提 Issue / PR。提交前请务必读一眼 [CONTRIBUTING.md](CONTRIBUTING.md) ——
+尤其是「提交前自查」：`config.json`（含你鼠标的真实地址）、日志、VB-CABLE 驱动包都不能进提交。
+
+- 🐞 [缺陷报告](https://github.com/FlGuo0618/cheerdots-mic-bridge/issues/new?template=bug_report.yml) —— 丢字、爆音、设备没恢复、连不上
+- 🔬 [协议 / 兼容性报告](https://github.com/FlGuo0618/cheerdots-mic-bridge/issues/new?template=protocol_report.yml) —— 补 BLE 字节规律，或报告某台机器能不能跑
+- 💡 [功能建议](https://github.com/FlGuo0618/cheerdots-mic-bridge/issues/new?template=feature_request.yml)
 
 ## 免责声明
 

@@ -1,0 +1,48 @@
+name: 🔬 协议 / 兼容性报告
+description: 补充 BLE 字节规律，或报告某台机器上的兼容性结果
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这个项目的常量全部来自实测。欢迎补充证据，但**只接受有抓包原始数据的改动**。
+        提交前请把设备 MAC 打码。
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - BLE 协议补充（事件码 / 音频包结构）
+        - 兼容性结果（能跑 / 不能跑）
+    validations:
+      required: true
+
+  - type: textarea
+    id: env
+    attributes:
+      label: 环境
+      placeholder: |
+        Windows 11 23H2 / 适配器 Intel AX211 / 鼠标 Cheerdots 2 (CHP04)
+        官方 App 版本 1.x（未运行 / 运行中）
+    validations:
+      required: true
+
+  - type: textarea
+    id: raw
+    attributes:
+      label: 原始数据（已打码）
+      description: 用 `run.bat --dump` 的 packets.bin 片段，或 `tools/probe_ble.py` 的 hex 输出
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: analysis
+    attributes:
+      label: 你的结论
+      description: 观察到什么规律、怎么验证的（包率、CRC 通过率、听感对比）
+      placeholder: |
+        事件码在 offset 5；这次长按出现的是 0x42；短按没有事件。
+        音频 20B/包，200 包/秒，CRC 978/978 通过 → 10 blocks / 8 subbands / bitpool 12 成立。
+    validations:
+      required: true

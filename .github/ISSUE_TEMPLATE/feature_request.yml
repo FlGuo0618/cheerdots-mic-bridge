@@ -1,0 +1,45 @@
+name: 💡 功能建议 / Feature request
+description: 想让它在你的用法下更好使
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这个项目的边界很清楚：**把鼠标麦克风变成"按需出现的系统麦克风"**。
+        超出这个范围的想法也欢迎提，但请先说明它解决的是哪个真实场景。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你遇到的真实问题
+      description: 描述场景，不要只写"希望支持 X"
+      placeholder: 我用的是讯飞输入法，它的语音开关是双击 Alt，现在只能用键盘，鼠标键按了没反应。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望它怎么工作
+      placeholder: toggle_chord 支持写成双击序列，如 "alt,alt"。
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 你已经试过的替代方案
+      description: 用了什么绕法、为什么不行
+    validations:
+      required: false
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 影响面
+      options:
+        - 只影响我的用法（配置项 / 文档）
+        - 会影响多数用户（内核逻辑改动）
+        - 不确定
+    validations:
+      required: true
