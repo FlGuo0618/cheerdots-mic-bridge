@@ -29,9 +29,12 @@ tools/_*.png
 tools/spectrogram*.png
 
 # ---- 本地遗留 / 开发中间产物（已被 cheerdots-mic.spec 取代）----
-Cheerdots*.spec
-assets_logo_preview.png
-vendor/_vb46.txt
+# 注意：Windows 上 git 大小写不敏感，这里只能写精确文件名，不能用 Cheerdots*.spec，
+# 否则会连 cheerdots-mic.spec 一起忽略掉
+/Cheerdots麦克风桥.spec
+/Cheerdots麦克风桥-v1.0.4.spec
+/assets_logo_preview.png
+/vendor/_vb46.txt
 
 # ---- 编辑器和系统 ----
 .vscode/
