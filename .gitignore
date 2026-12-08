@@ -1,0 +1,41 @@
+# ---- 本地运行环境 ----
+.build-venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ---- 构建产物 ----
+build/
+dist/
+*.egg-info/
+
+# ---- 运行时产物（含个人设备信息，绝不入库）----
+config.json
+bridge.log
+packets.bin
+*.wav
+
+# ---- 第三方驱动包（VB-Audio 版权，不随仓库分发）----
+vendor/VBCABLE46/
+vendor/pack46.zip
+
+# ---- 探针 / 调试的临时产物 ----
+tools/*.log
+tools/*.bin
+tools/_*.txt
+tools/_*.png
+tools/spectrogram*.png
+
+# ---- 本地遗留 / 开发中间产物（已被 cheerdots-mic.spec 取代）----
+Cheerdots*.spec
+assets_logo_preview.png
+vendor/_vb46.txt
+
+# ---- 编辑器和系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

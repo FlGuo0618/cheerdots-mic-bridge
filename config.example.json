@@ -1,0 +1,19 @@
+{
+  "address": "AA:BB:CC:DD:EE:FF",
+  "cable_device": "CABLE Input",
+  "cable_capture_device": "CABLE Output",
+  "pc_mic_device": "Microphone Array",
+  "toggle_chord": "ctrl+win+shift",
+  "key_hold_ms": 40,
+  "max_record_seconds": 180,
+  "dump_packets": false,
+  "hangover_ms": 700,
+  "confirm_ms": 0,
+  "vendor_processes": [
+    "Cheerdots.exe"
+  ],
+  "yield_to_vendor": true,
+  "delay_ms": 0,
+  "tail_ms": 450,
+  "priority": "vendor"
+}
